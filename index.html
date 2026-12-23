@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Кебеже: соберите кухню в 3D и сразу узнайте цену</title>
+    <meta name="description" content="3D-конструктор кухни на заказ. Меняйте размеры, фасады и столешницу, цена пересчитывается сразу." />
+    <meta name="theme-color" content="#e4e5e1" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-Dk2D1Eci.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CaKOxA2T.css">
+  </head>
+  <body>
+    <a class="skip" href="#panel">К настройкам кухни</a>
+    <header class="top">
+      <a class="logo" href="#builder" aria-label="Кебеже, в начало">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h24v14H4zM6 6h20l2 6H4zM16 12v14M13 18v3M19 18v3" /></svg>
+        <span>Кебеже</span>
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#price">Из чего цена</a>
+        <a href="#ready">Готовые кухни</a>
+        <a href="#order">Как заказать</a>
+        <a href="#questions">Вопросы</a>
+      </nav>
+      <p class="demo">Демо-версия, цены примерные</p>
+    </header>
+
+    <main>
+      <section class="builder" id="builder" aria-label="Конструктор кухни">
+        <div class="stage" id="stage">
+          <h1>Соберите кухню и&nbsp;сразу узнайте цену</h1>
+          <canvas id="view" tabindex="0" role="img" aria-label="3D-модель вашей кухни. Поворачивайте её мышкой, пальцем или стрелками"></canvas>
+          <svg id="dims" aria-hidden="true"></svg>
+          <p class="loading" id="loading" role="status">Собираем кухню…</p>
+          <div class="tools">
+            <button type="button" id="open" aria-pressed="false">Открыть шкафы</button>
+            <button type="button" id="sizes" aria-pressed="false">Размеры</button>
+            <button type="button" id="reset-view" aria-label="Вернуть вид"><span class="long">Вернуть вид</span><span class="short">Вид</span></button>
+            <span class="zoom"><button type="button" id="farther" aria-label="Отдалить">−</button><button type="button" id="closer" aria-label="Приблизить">+</button></span>
+          </div>
+          <p class="hint" id="hint">Поверните кухню или нажмите на дверцу</p>
+        </div>
+
+        <div class="panel" id="panel">
+          <form id="controls" autocomplete="off"></form>
+          <div class="bar" id="bar">
+            <div class="sum">
+              <p class="total"><span id="total">0</span> ₸ <span class="delta" id="delta" aria-hidden="true"></span></p>
+              <p class="range" id="range"></p>
+              <p class="visually-hidden" id="total-live" aria-live="polite"></p>
+            </div>
+            <a class="button" id="send" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="price" id="price" aria-labelledby="price-title">
+        <div>
+          <h2 id="price-title">Из чего складывается цена</h2>
+          <p class="lead">Это смета кухни, которую вы собрали выше. Техника в неё не входит.</p>
+          <table>
+            <tbody id="lines"></tbody>
+            <tfoot><tr><th scope="row" colspan="2">Итого</th><td id="lines-total"></td></tr></tfoot>
+          </table>
+        </div>
+        <aside aria-labelledby="save-title">
+          <h3 id="save-title">Как сделать дешевле</h3>
+          <ul id="savings"></ul>
+        </aside>
+      </section>
+
+      <section class="ready" id="ready" aria-labelledby="ready-title">
+        <h2 id="ready-title">Начните с готовой кухни</h2>
+        <p class="lead">Откройте любую и поменяйте под себя. Это 3D-изображения, а не фото работ.</p>
+        <ul id="gallery"></ul>
+      </section>
+
+      <section class="order" id="order" aria-labelledby="order-title">
+        <h2 id="order-title">Что будет после заявки</h2>
+        <ol>
+          <li><h3>Вы отправляете кухню</h3><p>В WhatsApp уходят размеры, материалы и примерная сумма. Заново всё объяснять не нужно.</p></li>
+          <li><h3>Мастер делает замер</h3><p>Проверяет стены, трубы и розетки. Сайт их не видит, поэтому цена до замера примерная.</p></li>
+          <li><h3>Вы получаете точную смету</h3><p>Выбираете цвет по живым образцам и подписываете договор с окончательной суммой.</p></li>
+          <li><h3>Кухню делают и собирают</h3><p>Привозят, устанавливают и проверяют, что все дверцы закрываются ровно.</p></li>
+        </ol>
+      </section>
+
+      <section class="questions" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Частые вопросы</h2>
+        <div>
+          <details><summary>Почему цена примерная?</summary><p>Она посчитана по размерам и материалам, которые вы выбрали. Точную сумму меняют кривые стены, перенос труб и нестандартные шкафы. Поэтому рядом с ценой показан диапазон.</p></details>
+          <details><summary>Входит ли техника?</summary><p>Нет. Плита, духовка, вытяжка, холодильник, мойка и смеситель показаны, чтобы вы увидели кухню целиком. В цене только мебель, столешница, фартук и монтаж.</p></details>
+          <details><summary>Чем отличаются ЛДСП и МДФ?</summary><p>ЛДСП дешевле, но фасад бывает только гладким. Из МДФ делают рамки и рейки. МДФ в плёнке средний по цене, крашеный самый дорогой и с самым ровным цветом.</p></details>
+          <details><summary>Почему размеры меняются по 15 см?</summary><p>Так устроены обычные кухонные шкафы: 15, 30, 45, 60 и 90 см. Остаток до стены закрывают узкой планкой, её размер уточнят на замере.</p></details>
+          <details><summary>Можно сохранить свою кухню?</summary><p>Да. Нажмите «Скопировать ссылку» под настройками и отправьте её себе или семье. По ссылке откроется та же самая кухня.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="logo"><span>Кебеже</span></p>
+      <p>Кебеже — сундук, в котором в юрте хранили еду. Название вымышленное: сайт сделан как пример для мебельных цехов.</p>
+      <p><a id="contact" target="_blank" rel="noopener">WhatsApp +7 705 162 62 90</a></p>
+    </footer>
+    <p class="toast" id="toast" role="status"></p>
+  </body>
+</html>
