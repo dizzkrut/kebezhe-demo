@@ -7,8 +7,9 @@
     <meta name="description" content="3D-конструктор кухни на заказ. Меняйте размеры, фасады и столешницу, цена пересчитывается сразу." />
     <meta name="theme-color" content="#e4e5e1" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-Dk2D1Eci.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CaKOxA2T.css">
+    <script type="module" crossorigin src="./assets/index-BMXoPCP_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/panel-BfQKnkDy.js">
+    <link rel="stylesheet" crossorigin href="./assets/panel-BH4dWzBm.css">
   </head>
   <body>
     <a class="skip" href="#panel">К настройкам кухни</a>
@@ -100,9 +101,19 @@
 
     <footer>
       <p class="logo"><span>Кебеже</span></p>
-      <p>Кебеже — сундук, в котором в юрте хранили еду. Название вымышленное: сайт сделан как пример для мебельных цехов.</p>
-      <p><a id="contact" target="_blank" rel="noopener">WhatsApp +7 705 162 62 90</a></p>
+      <p id="about-name">Кебеже — сундук, в котором в юрте хранили еду. Название вымышленное: сайт сделан как пример для мебельных цехов.</p>
+      <p><a id="contact" target="_blank" rel="noopener">WhatsApp</a> <a href="./admin.html">Вход для цеха</a></p>
     </footer>
+    <dialog id="save-preset" aria-labelledby="save-preset-title">
+      <form>
+        <h2 id="save-preset-title">Добавить в готовые кухни</h2>
+        <p>На сайте появится кухня, которая сейчас собрана, под тем же углом.</p>
+        <label class="field"><span>Название</span><input name="name" required maxlength="40" autocomplete="off" /></label>
+        <label class="field"><span>Описание</span><input name="text" maxlength="60" autocomplete="off" placeholder="Угловая, 3,0 × 2,4 м" /></label>
+        <p class="error" role="alert"></p>
+        <div class="actions"><button type="button" class="plain" data-close>Отмена</button><button class="button">Добавить</button></div>
+      </form>
+    </dialog>
     <p class="toast" id="toast" role="status"></p>
   </body>
 </html>
