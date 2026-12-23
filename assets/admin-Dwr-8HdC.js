@@ -1,4 +1,4 @@
-import{C as e,E as t,F as n,P as r,S as i,T as a,_ as o,a as s,c,d as l,f as u,h as d,i as f,k as p,l as m,m as h,n as g,p as _,r as v,s as y,u as b,x}from"./panel-BfQKnkDy.js";var S=(e,t=document)=>t.querySelector(e),C=e=>Math.round(e).toLocaleString(`ru-RU`),w=await s(),T=S(`#app`),E=[{id:`orders`,name:`Заявки`,draw:N},{id:`prices`,name:`Цены`,draw:P},{id:`colors`,name:`Цвета`,draw:L},{id:`kitchens`,name:`Готовые кухни`,draw:z},{id:`company`,name:`Компания`,draw:function(e){e.innerHTML=`
+import{C as e,E as t,F as n,P as r,S as i,T as a,_ as o,a as s,c,d as l,f as u,h as d,i as f,k as p,l as m,m as h,n as g,p as _,r as v,s as y,u as b,x}from"./panel-BfQKnkDy.js";var S=(e,t=document)=>t.querySelector(e),C=e=>Math.round(e).toLocaleString(`ru-RU`),w=await s(),T=S(`#app`),E=[{id:`orders`,name:`Заявки`,draw:N},{id:`prices`,name:`Цены`,draw:P},{id:`colors`,name:`Цвета`,draw:L},{id:`kitchens`,name:`Кухни`,draw:z},{id:`company`,name:`Компания`,draw:function(e){e.innerHTML=`
     <h1>Компания</h1>
     <p class="lead">Название видно в шапке сайта, на номер приходят заявки.</p>
     <form class="card">
@@ -26,7 +26,7 @@ import{C as e,E as t,F as n,P as r,S as i,T as a,_ as o,a as s,c,d as l,f as u,h
     <ul class="orders">${c.map(e=>{let t=i(e.query),o=p.find(e=>e.id===t.layout).name;return`<li data-id="${e.id}">
         <div class="what">
           <h2>${e.id}<time datetime="${new Date(e.created).toISOString()}">${new Date(e.created).toLocaleString(`ru-RU`,{day:`numeric`,month:`long`,hour:`2-digit`,minute:`2-digit`})}</time></h2>
-          <p>${o}, ${a(t).map(e=>`${(t[e.key]/100).toLocaleString(`ru-RU`)} м`).join(` × `)}</p>
+          <p>${o}, ${a(t).map(e=>(t[e.key]/100).toLocaleString(`ru-RU`)).join(` × `)} м</p>
           <p>${n(t.facade).name}, верх ${g(r(t.up).name.toLowerCase())}, низ ${g(r(t.low).name.toLowerCase())}</p>
         </div>
         <p class="money">${C(e.total)} ₸</p>
@@ -35,19 +35,19 @@ import{C as e,E as t,F as n,P as r,S as i,T as a,_ as o,a as s,c,d as l,f as u,h
         <div class="acts"><a href="./#${g(e.query)}" target="_blank">Открыть кухню</a><button type="button" class="link" data-remove>Удалить</button></div>
       </li>`}).join(``)||`<li class="empty">С таким статусом заявок нет</li>`}</ul>`,e.querySelectorAll(`[data-filter]`).forEach(t=>t.addEventListener(`click`,()=>N(e,t.dataset.filter))),e.querySelectorAll(`.orders li[data-id]`).forEach(n=>{let r=n.dataset.id;S(`select`,n).addEventListener(`change`,async n=>{await k(()=>w.call(`order-save`,{id:r,status:n.target.value}),`Статус сохранён`)&&N(e,t)}),S(`input`,n).addEventListener(`change`,e=>k(()=>w.call(`order-save`,{id:r,note:e.target.value}),`Заметка сохранена`)),S(`[data-remove]`,n).addEventListener(`click`,async()=>{confirm(`Удалить заявку ${r}? Вернуть её не получится.`)&&await k(()=>w.call(`order-remove`,{id:r}),`Заявка удалена`)&&N(e,t)})})}function P(t){let n=_(w.site.prices),r=e(x);t.innerHTML=`
     <h1>Цены</h1>
-    <p class="lead">По этим числам сайт считает кухню. Сейчас там выдуманные цены для примера.</p>
+    <p class="lead">По этим числам сайт считает кухню.${Object.keys(w.site.prices).length?``:` Сейчас там выдуманные цены для примера.`}</p>
     <form class="prices">
-      ${y.map(e=>`<fieldset><legend>${e.name}<small>${e.unit}</small></legend>
+      <div class="groups">${y.map(e=>`<fieldset><legend>${e.name}<small>${e.unit}</small></legend>
         ${e.fields.map(([e,t])=>`<label><span>${t}</span><input inputmode="numeric" name="${e}" value="${C(u(n,e))}" autocomplete="off" /></label>`).join(``)}
-      </fieldset>`).join(``)}
+      </fieldset>`).join(``)}</div>
       <div class="save"><p>Обычная прямая кухня 3,9 м<b id="sample"></b></p><button type="button" class="plain" id="reset">Вернуть исходные</button><button class="button">Сохранить цены</button></div>
-    </form>`;let i=S(`form`,t),a=()=>Object.fromEntries(c.map(e=>{let t=i.elements.namedItem(e).value.replace(/\s/g,``);return[e,/^\d+$/.test(t)?Number(t):NaN]})),s=()=>{let e=a(),t=c.filter(t=>Number.isNaN(e[t]));for(let e of c)i.elements.namedItem(e).toggleAttribute(`aria-invalid`,t.includes(e));t.length||o(_(e)),S(`#sample`).textContent=t.length?`проверьте числа`:`${C(d(r).total)} ₸`};s(),i.addEventListener(`input`,s),i.addEventListener(`submit`,async e=>{e.preventDefault();let r=a(),i=Object.fromEntries(Object.entries(r).filter(([e,t])=>t!==u(n,e)));await k(()=>w.call(`prices`,{prices:i}),`Цены сохранены, сайт уже считает по ним`)&&P(t)}),S(`#reset`,t).addEventListener(`click`,async()=>{confirm(`Вернуть исходные цены? Ваши числа сотрутся.`)&&await k(()=>w.call(`prices-reset`),`Исходные цены вернулись`)&&(o(h),P(t))})}var F=(e,t)=>`<label class="switch"><input type="checkbox" role="switch" data-visible="${e}" aria-label="Показывать на сайте: ${g(t)}" ${w.site.hidden.includes(e)?``:`checked`} /></label>`;function I(e){e.querySelectorAll(`[data-visible]`).forEach(e=>e.addEventListener(`change`,async()=>{await k(()=>w.call(`hidden`,{id:e.dataset.visible,hidden:!e.checked}),e.checked?`Показываем на сайте`:`Скрыто с сайта`)||(e.checked=!e.checked)}))}function L(e){let n=w.site.decors.map(e=>({...e,image:e.image||void 0})),r=e=>t.filter(t=>t.decors.includes(e)).map(e=>e.name).join(`, `);e.innerHTML=`
+    </form>`;let i=S(`form`,t),a=()=>Object.fromEntries(c.map(e=>{let t=i.elements.namedItem(e).value.replace(/\s/g,``);return[e,/^\d+$/.test(t)?Number(t):NaN]})),s=()=>{let e=a(),t=c.filter(t=>Number.isNaN(e[t]));for(let e of c)i.elements.namedItem(e).toggleAttribute(`aria-invalid`,t.includes(e));t.length||o(_(e)),S(`#sample`).textContent=t.length?`проверьте числа`:`${C(d(r).total)} ₸`};s(),i.addEventListener(`input`,s),i.addEventListener(`submit`,async e=>{e.preventDefault();let r=a(),i=Object.fromEntries(Object.entries(r).filter(([e,t])=>t!==u(n,e)));await k(()=>w.call(`prices`,{prices:i}),`Цены сохранены, сайт уже считает по ним`)&&P(t)}),S(`#reset`,t).addEventListener(`click`,async()=>{confirm(`Вернуть исходные цены? Ваши числа сотрутся.`)&&await k(()=>w.call(`prices-reset`),`Исходные цены вернулись`)&&(o(h),P(t))})}function F(e,t){return`<label class="switch"><input type="checkbox" role="switch" data-visible="${e}" aria-label="Показывать на сайте: ${g(t)}" ${w.site.hidden.includes(e)?``:`checked`} /></label>`}function I(e){e.querySelectorAll(`[data-visible]`).forEach(e=>e.addEventListener(`change`,async()=>{await k(()=>w.call(`hidden`,{id:e.dataset.visible,hidden:!e.checked}),e.checked?`Показываем на сайте`:`Скрыто с сайта`)||(e.checked=!e.checked)}))}function L(e){let n=w.site.decors.map(e=>({...e,image:e.image||void 0})),r=e=>t.filter(t=>t.decors.includes(e)).map(e=>e.name).join(`, `);e.innerHTML=`
     <h1>Цвета фасадов</h1>
     <p class="lead">Новый цвет сразу появится в конструкторе, и кухню можно будет в нём покрутить.</p>
     <form class="card" id="add">
       <h2>Добавить цвет</h2>
       <label class="field"><span>Название</span><input name="name" required maxlength="40" autocomplete="off" /></label>
-      <label class="field color"><span>Цвет</span><input type="color" name="color" value="#7d8f8a" /></label>
+      <label class="field color"><span>Цвет</span><span class="pick"><input type="color" name="color" value="#7d8f8a" />Нажмите и выберите</span></label>
       <label class="field"><span>Фото рисунка, если есть</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" /></label>
       <fieldset class="checks"><legend>Для каких фасадов</legend>${t.map(e=>`<label><input type="checkbox" name="facades" value="${e.id}" checked /> ${e.name}</label>`).join(``)}</fieldset>
       <button class="button">Добавить цвет</button>
@@ -58,5 +58,5 @@ import{C as e,E as t,F as n,P as r,S as i,T as a,_ as o,a as s,c,d as l,f as u,h
     <p class="lead">Чтобы добавить свою, соберите её на сайте и нажмите под настройками «В готовые кухни». Кнопку видит только админ.</p>
     <p class="next"><a class="button" href="./">Собрать кухню</a></p>
     <ul class="kitchens">${[...w.site.presets.map(e=>({...e,config:i(e.query),custom:!0})),...l.map(e=>({...e,image:`./gallery/${e.id}.webp`,custom:!1}))].map(e=>`<li><img src="${e.image}" width="1200" height="900" loading="lazy" alt="" />
-      <p>${g(e.name)}<small>${g(e.text)}${e.text?`, `:``}около ${C(d(e.config).total/1e3)} тыс. ₸</small></p>
+      <p>${g(e.name)}<small>${g(e.text)}${e.text?`, `:``}около ${C(Math.round(d(e.config).total/1e3)*1e3)} ₸</small></p>
       ${e.custom?`<button type="button" class="link" data-remove="${e.id}" data-title="${g(e.name)}">Удалить</button>`:``}${F(`preset:${e.id}`,e.name)}</li>`).join(``)}</ul>`,I(e),e.querySelectorAll(`[data-remove]`).forEach(t=>t.addEventListener(`click`,async()=>{confirm(`Удалить кухню «${t.dataset.title}»? Вернуть её не получится.`)&&await k(()=>w.call(`preset-remove`,{id:t.dataset.remove}),`Кухня удалена`)&&z(e)}))}
